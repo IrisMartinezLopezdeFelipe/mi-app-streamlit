@@ -1,0 +1,110 @@
+sheet_roles:
+  "WACC (MrkCap)": "wacc"
+  "Peers analysis MrkCap": "peers"
+  "Peers analysis (VALORES) MrkCap": "peers_values"
+fields:
+  company: {sheet: "WACC (MrkCap)", cell: "J8", kind: text, required: true}
+  country_period: {sheet: "WACC (MrkCap)", cell: "B6", kind: text, required: true}
+  valuation_date: {sheet: "Peers analysis MrkCap", cell: "C10", kind: date, required: false}
+  risk_free_rate: {sheet: "WACC (MrkCap)", cell: "F15", kind: percent, required: true}
+  market_risk_premium: {sheet: "WACC (MrkCap)", cell: "F16", kind: percent, required: true}
+  expected_market_return: {sheet: "WACC (MrkCap)", cell: "F17", kind: percent, required: true}
+  unlevered_beta: {sheet: "Peers analysis (VALORES) MrkCap", cell: "I7", kind: decimal, required: true}
+  levered_beta: {sheet: "WACC (MrkCap)", cell: "F18", kind: decimal, required: true}
+  additional_premium: {sheet: "WACC (MrkCap)", cell: "F19", kind: percent, required: true}
+  debt_base: {sheet: "WACC (MrkCap)", cell: "F23", kind: percent, required: true}
+  debt_spread: {sheet: "WACC (MrkCap)", cell: "F24", kind: percent, required: true}
+  gross_debt_cost: {sheet: "WACC (MrkCap)", cell: "F25", kind: percent, required: true}
+  tax_rate: {sheet: "WACC (MrkCap)", cell: "F26", kind: percent, required: true}
+  net_debt_cost: {sheet: "WACC (MrkCap)", cell: "F28", kind: percent, required: true}
+  equity_weight: {sheet: "WACC (MrkCap)", cell: "F30", kind: percent, required: true}
+  debt_weight: {sheet: "WACC (MrkCap)", cell: "F31", kind: percent, required: true}
+  wacc_min: {sheet: "WACC (MrkCap)", cell: "E33", kind: percent, required: true}
+  wacc_central: {sheet: "WACC (MrkCap)", cell: "F33", kind: percent, required: true}
+  wacc_max: {sheet: "WACC (MrkCap)", cell: "G33", kind: percent, required: true}
+  company_wacc: {sheet: "WACC (MrkCap)", cell: "F34", kind: percent, required: true}
+  company_wacc_control: {sheet: "WACC (MrkCap)", cell: "K8", kind: percent, required: true}
+visuals:
+  table_1:
+    caption: "Tabla 1"
+    source_sheet: "WACC (MrkCap)"
+    range: "J7:K8"
+    width_cm: 6.56
+    height_cm: 0.89
+    word_style:
+      header_rows: [1]
+      header_rule_after: 1
+      bold_cells: [[2, 1]]
+  table_2:
+    caption: "Tabla 2"
+    source_sheet: "WACC (MrkCap)"
+    source_shape_anchor: "B39"
+    width_cm: 14.41
+    height_cm: 7.30
+    export_scale: 2
+  table_3:
+    caption: "Tabla 3"
+    source_sheet: "Peers analysis (VALORES) MrkCap"
+    columns: ["B","C","E"]
+    header_row: 9
+    dynamic_from_row: 10
+    max_row: 200
+    width_cm: 11.80
+    height_cm: 5.49
+    word_style:
+      header_rows: [1]
+      header_rule_after: 1
+      bold_first_column: true
+      font_size: 8.5
+      column_width_ratios: [0.21, 0.55, 0.24]
+  table_4:
+    caption: "Tabla 4"
+    preserve_template: true
+  table_5:
+    caption: "Tabla 5"
+    source_sheet: "Peers analysis (VALORES) MrkCap"
+    columns: ["B","C","E","G"]
+    header_row: 7
+    dynamic_from_row: 10
+    max_row: 200
+    blank_cells: [[1, 1]]
+    width_cm: 13.90
+    height_cm: 6.33
+    word_style:
+      header_rows: [3]
+      header_rule_after: 3
+      bold_first_column: true
+      rule_color: "#9D1F24"
+      top_rule_cells: [[1, 4]]
+      bottom_rule_cells: [[1, 4]]
+  table_6:
+    caption: "Tabla 6"
+    source_sheet: "WACC (MrkCap)"
+    columns: ["C","E","F","G"]
+    header_rows: [12,13]
+    data_rows: [15,16,17,18,19,21,23,24,25,26,28,30,31,33,34]
+    spacer_rows: [14,20,22,27,29,32]
+    width_cm: 14.12
+    height_cm: 10.44
+    word_style:
+      header_rows: [1,2]
+      header_rule_after: 2
+      bold_rows: [10,17,22,23]
+      top_rule_rows: [10,17,22]
+      bottom_rule_rows: [10,17,22,23]
+      thick_bottom_rule_rows: [22,23]
+text_rules:
+  - {field: company, old: "Damco Spain, S.L.U."}
+  - {field: company, old: "Damco Spain"}
+  - {field: sector, old: "sector de la logística", contexts: ["Alcance del trabajo"], prefix: "sector de "}
+  - {field: generation_date, old: "03 de noviembre de 2026", contexts: ["Revisión a fecha"]}
+  - {field: risk_free_rate, old: "3,23%", contexts: ["valor se sitúa"]}
+  - {field: additional_premium, old: "3,53%", contexts: ["se ha aplicado una prima adicional"]}
+  - {field: debt_base, old: "3,23%", contexts: ["spread de la deuda del sector"]}
+  - {field: debt_spread, old: "0,92%", contexts: ["spread de la deuda del sector"]}
+  - {field: gross_debt_cost, old: "4,14%", contexts: ["coste de la deuda de"]}
+  - {field: tax_rate, old: "25,00%", contexts: ["tipo impositivo aplicable"]}
+  - {field: net_debt_cost, old: "3,11%", contexts: ["coste neto de la deuda"]}
+  - {field: company_wacc, old: "8,30%", contexts: ["WACC que ha utilizado"]}
+  - {field: wacc_min, old: "8,13%", contexts: ["horquilla entre"]}
+  - {field: wacc_max, old: "9,13%", contexts: ["horquilla entre"]}
