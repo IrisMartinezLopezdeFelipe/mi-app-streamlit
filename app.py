@@ -115,7 +115,8 @@ with st.container(key="page_content"):
             vertical_alignment="center",
             wrap=False,
         ):
-            st.image(LOGO, width=72, alt="PwC")
+            if LOGO.is_file():
+    st.image(str(LOGO), width=72, alt="Logo")
             with st.container(key="brand_label", vertical_alignment="center"):
                 st.markdown("**AGENTE WACC**")
         st.space("stretch")
