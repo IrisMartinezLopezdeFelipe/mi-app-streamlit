@@ -182,7 +182,7 @@ with st.container(key="page_content"):
                     )
                     import sys
 
-                    visual_update = st.checkbox(
+                    visuals = st.checkbox(
                         "Actualizar las seis tablas e imágenes con Microsoft Office",
                         value=False,
                         disabled=sys.platform != "win32",
