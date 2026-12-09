@@ -187,7 +187,7 @@ with st.container(key="page_content"):
                         value=False,
                         disabled=sys.platform != "win32",
                         help="Esta funcionalidad requiere Microsoft Office instalado en Windows."
-                    )
+                    
                     )
 
             notice_col, button_col = st.columns(
