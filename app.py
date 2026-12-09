@@ -180,10 +180,14 @@ with st.container(key="page_content"):
                         format="DD/MM/YYYY",
                         key="review_date",
                     )
-                    visuals = st.checkbox(
+                    import sys
+
+                    visual_update = st.checkbox(
                         "Actualizar las seis tablas e imágenes con Microsoft Office",
-                        value=True,
-                        key="update_visuals",
+                        value=False,
+                        disabled=sys.platform != "win32",
+                        help="Esta funcionalidad requiere Microsoft Office instalado en Windows."
+                    )
                     )
 
             notice_col, button_col = st.columns(
