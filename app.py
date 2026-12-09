@@ -131,7 +131,7 @@ with st.container(key="page_content"):
                 horizontal=True,
                 vertical_alignment="center",
             ):
-            generation_timer = st.empty()
+                generation_timer = st.empty()
 
     last_generation_time = st.session_state.get("generation_elapsed_seconds")
     if last_generation_time is None:
