@@ -115,16 +115,22 @@ with st.container(key="page_content"):
             vertical_alignment="center",
             wrap=False,
         ):
-           if LOGO.is_file():
-               st.image(str(LOGO), width=72, alt="Logo")
-            with st.container(key="brand_label", vertical_alignment="center"):
+            if LOGO.is_file():
+                st.image(str(LOGO), width=72, alt="Logo")
+
+            with st.container(
+                key="brand_label",
+                vertical_alignment="center"
+            ):
                 st.markdown("**AGENTE WACC**")
-        st.space("stretch")
-        with st.container(
-            key="generation_timer",
-            horizontal=True,
-            vertical_alignment="center",
-        ):
+
+            st.space("stretch")
+
+            with st.container(
+                key="generation_timer",
+                horizontal=True,
+                vertical_alignment="center",
+            ):
             generation_timer = st.empty()
 
     last_generation_time = st.session_state.get("generation_elapsed_seconds")
