@@ -24,7 +24,7 @@ pyarrow==26.0.1
 pydeck==0.9.3
 python-dateutil==4.0.0
 python-multipart==0.0.34
-pywin32==312
+pywin32==312; sys_platform == "win32"
 PyYAML==6.0.4
 referencing==0.37.0
 requests==2.34.2
