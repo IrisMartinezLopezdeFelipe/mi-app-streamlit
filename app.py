@@ -184,7 +184,7 @@ with st.container(key="page_content"):
 
                     visuals = st.checkbox(
                         "Actualizar las seis tablas e imágenes con Microsoft Office",
-                        value=True,
+                        value=False,
                         disabled=sys.platform != "win32",
                         help="Esta funcionalidad requiere Microsoft Office instalado en Windows."
                     
